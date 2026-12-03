@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
 <title>Hold'em School</title>
@@ -11,317 +11,337 @@
 <meta name="description" content="Learn Texas Hold'em step by step: rules, hand rankings, starting hands, pot odds, quizzes and a practice table with a coach.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Zilla+Slab:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,100,0..1&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
-/* Layout: a card-room handbook. Paper pages carry the lessons; felt panels with a leather rail are where cards get dealt. */
+/* Layout: an evening home game. A warm cocoa room with one lamp over the table; wood-railed felt wherever cards are dealt; lessons sit on soft panels like pages of a well-loved notebook. Deliberately one warm evening look in every theme. */
 :root{
-  --bg:#edf1ee; --surface:#f8faf8; --surface-2:#e1e8e3; --ink:#15201c; --muted:#56665f; --line:#cbd5cf;
-  --felt:#21604f; --felt-2:#16463a; --felt-ink:#eef5f0; --felt-muted:#a8c6b9; --felt-line:rgba(238,245,240,.18);
-  --rail:#3b2a20; --rail-2:#2a1d16;
-  --accent:#1f5a4a; --accent-ink:#f2f7f4; --accent-soft:#d4e5dc;
-  --chip:#b5313a; --chip-2:#8f222b; --chip-ink:#fff6f2; --brass:#d1a54c; --brass-ink:#2b1f08;
-  --card:#fcfcf9; --card-ink:#181c1b; --card-red:#c3252f; --card-edge:rgba(10,20,16,.22);
-  --good:#25744a; --bad:#b5313a; --bad-ink:#fff6f2; --warn:#94650f;
-  --t1:#1f5a4a; --t1-ink:#f2f7f4; --t2:#4a9677; --t2-ink:#ffffff; --t3:#a9d0b0; --t3-ink:#15201c;
-  --t4:#eadb9f; --t4-ink:#15201c; --t5:#e2e8e4; --t5-ink:#6a7a73;
-  --f-display:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
-  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --s-1:.8125rem; --s0:1rem; --s1:1.125rem; --s2:1.3125rem; --s3:1.75rem; --s4:2.25rem; --s5:3.1rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e1513; --surface:#151f1c; --surface-2:#1c2925; --ink:#e3ebe7; --muted:#93a59d; --line:#2a3833;
-    --felt:#1b5143; --felt-2:#103a2f; --felt-ink:#eef5f0; --felt-muted:#9dbcae; --felt-line:rgba(238,245,240,.16);
-    --rail:#2e2119; --rail-2:#1e1510;
-    --accent:#5cbf98; --accent-ink:#0a1a13; --accent-soft:#1d3a30;
-    --chip:#d9545b; --chip-2:#a83a41; --chip-ink:#fff6f2;
-    --good:#5cbf98; --bad:#ea7378; --bad-ink:#1c0a0c; --warn:#e0ac4a;
-    --t1:#5cbf98; --t1-ink:#0a1a13; --t2:#3a876a; --t2-ink:#eef5f0; --t3:#2b5848; --t3-ink:#dcece4;
-    --t4:#5a5030; --t4-ink:#f2e8c4; --t5:#1c2925; --t5-ink:#7f928a;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0e1513; --surface:#151f1c; --surface-2:#1c2925; --ink:#e3ebe7; --muted:#93a59d; --line:#2a3833;
-  --felt:#1b5143; --felt-2:#103a2f; --felt-ink:#eef5f0; --felt-muted:#9dbcae; --felt-line:rgba(238,245,240,.16);
-  --rail:#2e2119; --rail-2:#1e1510;
-  --accent:#5cbf98; --accent-ink:#0a1a13; --accent-soft:#1d3a30;
-  --chip:#d9545b; --chip-2:#a83a41; --chip-ink:#fff6f2;
-  --good:#5cbf98; --bad:#ea7378; --bad-ink:#1c0a0c; --warn:#e0ac4a;
-  --t1:#5cbf98; --t1-ink:#0a1a13; --t2:#3a876a; --t2-ink:#eef5f0; --t3:#2b5848; --t3-ink:#dcece4;
-  --t4:#5a5030; --t4-ink:#f2e8c4; --t5:#1c2925; --t5-ink:#7f928a;
   color-scheme:dark;
+  --bg:#1b1410; --bg-2:#211812; --panel:#2a1f18; --panel-2:#34271f; --line:rgba(255,226,190,.11); --line-2:rgba(255,226,190,.2);
+  --ink:#f6eadb; --muted:#cdb7a0; --faint:#9a836e;
+  --lamp:rgba(255,184,100,.17); --honey:#f2b45a; --honey-2:#e09a3c; --honey-ink:#2a1a08;
+  --rust:#d8684a; --rust-2:#b14f35; --rust-ink:#fff4ea; --dusk:#7ea3c8; --dusk-2:#56789c; --sage:#9cc5a1; --sage-2:#6f9a76;
+  --felt:#33604f; --felt-2:#1d3a30; --felt-ink:#f4ede1; --felt-muted:#bfd0c2; --felt-line:rgba(244,237,225,.15);
+  --wood:#7d4e2f; --wood-2:#4a2c1a; --wood-3:#a06a42;
+  --card:#fbf3e4; --card-ink:#2b211b; --card-red:#c2432c; --card-edge:rgba(40,20,8,.4);
+  --good:#a6d9ae; --good-bg:rgba(156,197,161,.16); --bad:#f29a7c; --bad-bg:rgba(216,104,74,.16);
+  --t1:#f2b45a; --t1-ink:#2a1a08; --t2:#d9864f; --t2-ink:#2a1206; --t3:#8fb89a; --t3-ink:#13241a;
+  --t4:#4d6b5b; --t4-ink:#eef3ea; --t5:#30251d; --t5-ink:#8f7a67;
+  --f-display:"Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body:"Nunito", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --s-1:.84rem; --s0:1.0625rem; --s1:1.2rem; --s2:1.45rem; --s3:1.9rem; --s4:2.5rem;
+  --r-sm:10px; --r:18px; --r-lg:28px;
+  --shadow:0 1px 0 rgba(255,226,190,.05) inset, 0 12px 30px rgba(8,4,2,.35);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth; scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:var(--s0); line-height:1.6; -webkit-font-smoothing:antialiased}
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface)}
-h1,h2,h3,h4{font-family:var(--f-display); line-height:1.15; text-wrap:balance; margin:0; font-weight:700}
+html{scroll-behavior:smooth; scroll-padding-top:calc(76px + env(safe-area-inset-top,0px)); background:var(--bg)}
+body{background:var(--grain), radial-gradient(ellipse 70% 520px at 50% 0, var(--lamp), transparent 70%), var(--bg); color:var(--ink); font-family:var(--f-body); font-size:var(--s0); line-height:1.65; -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg-2)}
+h1,h2,h3,h4{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; line-height:1.12; text-wrap:balance; margin:0; font-weight:700; letter-spacing:-.01em}
 p{margin:0}
-a{color:var(--accent)}
+a{color:var(--honey)}
 button,input,select{font:inherit}
-:focus-visible{outline:3px solid var(--brass); outline-offset:2px}
-.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700}
+:focus-visible{outline:3px solid var(--honey); outline-offset:3px; border-radius:6px}
+.num{font-variant-numeric:tabular-nums; font-weight:800}
+.wrap{max-width:1100px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--honey); font-weight:800}
+.sq{text-decoration:underline wavy var(--honey); text-decoration-thickness:2px; text-underline-offset:.22em; text-decoration-skip-ink:none}
 
 /* Top bar */
-.topbar{position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:var(--surface); border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex; align-items:center; gap:20px; height:58px}
-.brand{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:700; font-size:1.2rem; color:var(--ink); text-decoration:none; flex:none}
-.brand .mark{width:30px; height:30px; border-radius:50%; background:var(--chip); position:relative; box-shadow:inset 0 0 0 3px var(--chip), inset 0 0 0 6px var(--card)}
-.brand .mark::after{content:"♠"; position:absolute; inset:0; display:grid; place-items:center; color:var(--chip-ink); font-size:13px}
-.nav{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; min-width:0; flex:1; justify-content:flex-end}
+.topbar{position:sticky; top:env(safe-area-inset-top,0px); z-index:9; background:color-mix(in srgb, var(--bg-2) 92%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex; align-items:center; gap:18px; height:64px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-weight:700; font-size:1.25rem; color:var(--ink); text-decoration:none; flex:none}
+.mark{width:32px; height:32px; border-radius:50%; flex:none; background:radial-gradient(circle, var(--rust) 0 52%, transparent 53%), repeating-conic-gradient(var(--rust) 0 22.5deg, var(--card) 22.5deg 45deg); box-shadow:0 2px 0 var(--rust-2), 0 4px 8px rgba(0,0,0,.35); position:relative}
+.mark::after{content:"♠"; position:absolute; inset:0; display:grid; place-items:center; color:var(--rust-ink); font-size:13px}
+.nav{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; min-width:0; flex:1; justify-content:flex-end}
 .nav::-webkit-scrollbar{display:none}
-.nav a{white-space:nowrap; text-decoration:none; color:var(--muted); padding:7px 11px; border-radius:999px; font-size:.92rem; font-weight:700}
-.nav a:hover{color:var(--ink); background:var(--surface-2)}
-.nav a.cta{background:var(--accent); color:var(--accent-ink)}
+.nav a{white-space:nowrap; text-decoration:none; color:var(--muted); padding:8px 12px; border-radius:999px; font-size:.92rem; font-weight:700; transition:background .15s, color .15s}
+.nav a:hover{color:var(--ink); background:var(--panel)}
+.nav a.done::after{content:" ✓"; color:var(--sage)}
+.nav a.cta{background:var(--honey); color:var(--honey-ink); box-shadow:0 2px 0 var(--honey-2)}
+.progress-pill{flex:none; font-size:.8rem; font-weight:800; color:var(--muted); white-space:nowrap}
+.progress-pill .track{position:absolute; left:0; right:0; bottom:-1px; height:3px; background:transparent; pointer-events:none}
+.progress-pill .track span{display:block; height:100%; width:0; background:linear-gradient(90deg, var(--honey-2), var(--honey)); border-radius:0 999px 999px 0; transition:width .5s cubic-bezier(.2,.8,.3,1)}
 
-/* Felt */
-.felt{background:radial-gradient(ellipse 80% 70% at 50% 40%, var(--felt) 0%, var(--felt-2) 100%); color:var(--felt-ink)}
+/* Felt + wood rail */
+.felt{background:radial-gradient(ellipse 75% 65% at 50% 38%, var(--felt) 0%, var(--felt-2) 100%); color:var(--felt-ink)}
+.rail{border:12px solid transparent; background:var(--grain) padding-box, radial-gradient(ellipse 75% 65% at 50% 38%, var(--felt) 0%, var(--felt-2) 100%) padding-box, linear-gradient(160deg, var(--wood-3), var(--wood) 35%, var(--wood-2)) border-box; box-shadow:inset 0 2px 14px rgba(0,0,0,.35), 0 18px 40px rgba(6,3,1,.5), 0 0 0 1px rgba(0,0,0,.4)}
 
 /* Hero */
-.hero{border-bottom:10px solid var(--rail)}
-.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:40px; align-items:center; padding-block:56px 52px}
-.hero h1{font-size:clamp(2.3rem, 5.5vw, 3.6rem); letter-spacing:-.01em}
-.hero h1 em{font-style:normal; color:var(--brass)}
-.hero .lede{margin-top:16px; font-size:var(--s1); color:var(--felt-muted); max-width:34em}
-.hero .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
-.demo{background:rgba(0,0,0,.16); border:1px solid var(--felt-line); border-radius:18px; padding:22px; --card-w:clamp(44px, 9vw, 64px)}
-.demo-row{display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end}
-.demo-group{display:flex; flex-direction:column; gap:8px; min-width:0}
-.demo-label{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--felt-muted)}
-.demo-result{margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; border-top:1px dashed var(--felt-line); padding-top:16px}
-.demo-result strong{font-family:var(--f-display); font-size:var(--s2); color:var(--felt-ink)}
-.demo-result small{display:block; color:var(--felt-muted); font-size:.85rem}
+.hero{position:relative}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:48px; align-items:center; padding-block:64px 72px}
+.hero h1{font-size:clamp(2.6rem, 6vw, 4.1rem); font-weight:800; letter-spacing:-.02em}
+.hero h1 em{font-style:italic; color:var(--honey); font-weight:600}
+.hero .lede{margin-top:18px; font-size:var(--s1); color:var(--muted); max-width:32em}
+.hero .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.hero .perks{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:26px; font-size:.9rem; color:var(--faint); font-weight:700}
+.hero .perks span::before{content:"●"; color:var(--sage); margin-right:7px; font-size:.6em; vertical-align:2px}
+.demo{border-radius:var(--r-lg); padding:26px; --card-w:clamp(46px, 9vw, 66px); position:relative}
+.demo::before{content:""; position:absolute; left:50%; top:-60px; width:70%; height:120px; translate:-50% 0; background:radial-gradient(ellipse at center, rgba(255,200,120,.22), transparent 70%); pointer-events:none}
+.demo-row{display:flex; flex-wrap:wrap; gap:22px; align-items:flex-end}
+.demo-group{display:flex; flex-direction:column; gap:10px; min-width:0}
+.demo-label{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--felt-muted); font-weight:800}
+.demo-result{margin-top:20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; border-top:2px dashed var(--felt-line); padding-top:16px}
+.demo-result strong{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-size:var(--s2); color:var(--felt-ink)}
+.demo-result small{display:block; color:var(--felt-muted); font-size:.86rem}
 
 /* Buttons */
-.btn{appearance:none; border:1px solid transparent; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; background:var(--surface-2); color:var(--ink); line-height:1.2; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .12s ease, background .12s}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
-.btn.primary{background:var(--accent); color:var(--accent-ink)}
-.btn.brass{background:var(--brass); color:var(--brass-ink)}
-.btn.chip{background:var(--chip); color:var(--chip-ink)}
-.btn.ghost{background:transparent; border-color:var(--line); color:var(--ink)}
-.felt .btn.ghost{border-color:var(--felt-line); color:var(--felt-ink)}
-.felt .btn.ghost:hover{background:rgba(255,255,255,.08)}
-.btn.sm{padding:6px 12px; font-size:.88rem}
+.btn{appearance:none; border:0; border-radius:999px; padding:11px 20px; font-weight:800; cursor:pointer; background:var(--panel-2); color:var(--ink); line-height:1.2; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 3px 0 rgba(0,0,0,.35); transition:transform .12s ease, box-shadow .12s ease, background .15s}
+.btn:hover{transform:translateY(-2px); box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.btn:active{transform:translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none; box-shadow:none}
+.btn.primary{background:var(--sage); color:#13241a; box-shadow:0 3px 0 var(--sage-2)}
+.btn.primary:hover{box-shadow:0 5px 0 var(--sage-2)}
+.btn.brass{background:var(--honey); color:var(--honey-ink); box-shadow:0 3px 0 var(--honey-2)}
+.btn.brass:hover{box-shadow:0 5px 0 var(--honey-2)}
+.btn.chip{background:var(--rust); color:var(--rust-ink); box-shadow:0 3px 0 var(--rust-2)}
+.btn.chip:hover{box-shadow:0 5px 0 var(--rust-2)}
+.btn.ghost{background:transparent; box-shadow:inset 0 0 0 2px var(--line-2); color:var(--ink)}
+.btn.ghost:hover{background:var(--panel); box-shadow:inset 0 0 0 2px var(--line-2)}
+.felt .btn.ghost, .rail .btn.ghost{box-shadow:inset 0 0 0 2px var(--felt-line); color:var(--felt-ink)}
+.felt .btn.ghost:hover, .rail .btn.ghost:hover{background:rgba(255,255,255,.07)}
+.btn.sm{padding:7px 14px; font-size:.88rem}
 
 /* Cards */
 .cards{display:flex; gap:calc(var(--card-w,52px)*.12); flex-wrap:nowrap}
-.card{--w:var(--card-w,52px); width:var(--w); height:calc(var(--w)*1.4); border-radius:calc(var(--w)*.11); background:var(--card); color:var(--card-ink); position:relative; flex:none; box-shadow:0 1px 0 var(--card-edge), 0 4px 10px rgba(0,0,0,.22); font-family:var(--f-display); user-select:none; transition:transform .2s ease, opacity .2s ease, filter .2s ease}
+.card{--w:var(--card-w,52px); width:var(--w); height:calc(var(--w)*1.4); border-radius:calc(var(--w)*.14); background:linear-gradient(170deg, #fffaf0, var(--card)); color:var(--card-ink); position:relative; flex:none; box-shadow:0 1px 0 var(--card-edge), 0 6px 14px rgba(10,5,2,.35); font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 0; user-select:none; transition:transform .25s cubic-bezier(.2,.8,.3,1), opacity .2s ease, filter .2s ease}
 .card.red{color:var(--card-red)}
-.card .ix{position:absolute; top:calc(var(--w)*.06); left:calc(var(--w)*.1); display:flex; flex-direction:column; align-items:center; line-height:.9}
+.card .ix{position:absolute; top:calc(var(--w)*.07); left:calc(var(--w)*.11); display:flex; flex-direction:column; align-items:center; line-height:.9}
 .card .ix b{font-size:calc(var(--w)*.36); font-weight:700; letter-spacing:-.04em}
-.card .ix i{font-style:normal; font-size:calc(var(--w)*.26)}
-.card .pip{position:absolute; right:calc(var(--w)*.1); bottom:calc(var(--w)*.06); font-size:calc(var(--w)*.56); line-height:1}
-.card.back{background:repeating-linear-gradient(45deg, var(--chip) 0 calc(var(--w)*.07), var(--chip-2) calc(var(--w)*.07) calc(var(--w)*.14)); box-shadow:inset 0 0 0 calc(var(--w)*.06) var(--card), 0 4px 10px rgba(0,0,0,.25)}
-.card.slot{background:transparent; box-shadow:none; border:1.5px dashed var(--felt-line)}
-.card.dim{opacity:.38; filter:saturate(.3)}
-.card.best{transform:translateY(calc(var(--w)*-.12)); box-shadow:0 0 0 2px var(--brass), 0 6px 14px rgba(0,0,0,.3)}
-.card.deal{animation:deal .32s cubic-bezier(.2,.8,.3,1) both}
-@keyframes deal{from{transform:translateY(-14px) rotate(-6deg); opacity:0}}
+.card .ix i{font-style:normal; font-size:calc(var(--w)*.25)}
+.card .pip{position:absolute; right:calc(var(--w)*.1); bottom:calc(var(--w)*.07); font-size:calc(var(--w)*.54); line-height:1}
+.card.back{background:radial-gradient(circle at 50% 50%, var(--honey) 0 calc(var(--w)*.06), transparent calc(var(--w)*.065)) 0 0/calc(var(--w)*.28) calc(var(--w)*.28), linear-gradient(135deg, var(--dusk-2), #3c5878); box-shadow:inset 0 0 0 calc(var(--w)*.06) var(--card), inset 0 0 0 calc(var(--w)*.085) var(--honey), 0 6px 14px rgba(10,5,2,.35)}
+.card.slot{background:transparent; box-shadow:none; border:2px dashed var(--felt-line)}
+.card.dim{opacity:.36; filter:saturate(.25) brightness(.85)}
+.card.best{transform:translateY(calc(var(--w)*-.14)); box-shadow:0 0 0 3px var(--honey), 0 10px 22px rgba(242,180,90,.25)}
+.card.deal{animation:deal .42s cubic-bezier(.2,.8,.3,1) both}
+.cards .card.deal:nth-child(2){animation-delay:.05s} .cards .card.deal:nth-child(3){animation-delay:.1s} .cards .card.deal:nth-child(4){animation-delay:.15s} .cards .card.deal:nth-child(5){animation-delay:.2s}
+@keyframes deal{from{transform:translateY(-18px) rotate(-8deg); opacity:0}}
+.fan{gap:0}
+.fan .card:nth-child(1){rotate:-6deg; margin-right:calc(var(--w,52px)*-.08)}
+.fan .card:nth-child(2){rotate:5deg; translate:0 3px}
+
+/* Chips */
+.chipdot{width:16px; height:16px; border-radius:50%; flex:none; display:inline-block; background:radial-gradient(circle, var(--c, var(--rust)) 0 46%, transparent 47%), repeating-conic-gradient(var(--c, var(--rust)) 0 22.5deg, var(--card) 22.5deg 45deg); box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.stack3{display:inline-flex; align-items:center}
+.stack3 .chipdot{width:20px; height:20px; margin-left:-9px; box-shadow:0 2px 0 rgba(0,0,0,.4), 0 0 0 1.5px rgba(0,0,0,.25)}
+.stack3 .chipdot:first-child{margin-left:0}
+.potlabel{display:inline-flex; align-items:center; gap:10px; font-weight:800; font-variant-numeric:tabular-nums; background:rgba(0,0,0,.24); padding:6px 16px 6px 10px; border-radius:999px; font-size:.98rem}
 
 /* Sections */
-.section{padding-block:72px; border-bottom:1px solid var(--line)}
-.section-head{display:grid; gap:10px; margin-bottom:32px; max-width:46rem}
-.section-head h2{font-size:clamp(1.8rem,3.8vw,var(--s4))}
+.section{padding-block:84px; position:relative}
+.section + .section::before{content:""; position:absolute; top:0; left:50%; translate:-50% 0; width:min(1068px, calc(100% - 32px)); border-top:2px dashed var(--line)}
+.section-head{display:grid; gap:12px; margin-bottom:36px; max-width:46rem}
+.section-head h2{font-size:clamp(2rem,4.2vw,var(--s4)); font-weight:800}
 .section-head p{color:var(--muted); font-size:var(--s1)}
-.lesson-no{display:inline-flex; align-items:center; gap:10px}
-.lesson-no span{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--chip); color:var(--chip-ink); font-family:var(--f-mono); font-size:.8rem; letter-spacing:0; box-shadow:inset 0 0 0 2px var(--chip), inset 0 0 0 4px var(--card)}
-.prose{max-width:40rem; display:grid; gap:14px}
+.lesson-no{display:inline-flex; align-items:center; gap:12px}
+.lesson-no span{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; color:var(--honey-ink); font-size:.85rem; letter-spacing:0; font-weight:900; background:radial-gradient(circle, var(--honey) 0 50%, transparent 51%), repeating-conic-gradient(var(--honey) 0 22.5deg, var(--card) 22.5deg 45deg); box-shadow:0 3px 0 var(--honey-2)}
+.prose{max-width:40rem; display:grid; gap:16px}
 .two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start}
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
-.tip{border-left:4px solid var(--brass); background:var(--surface); padding:14px 16px; border-radius:0 var(--radius) var(--radius) 0; color:var(--ink)}
-.tip b{font-family:var(--f-display)}
-.facts{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:14px}
-.fact{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:grid; gap:6px; align-content:start}
+.panel{background:linear-gradient(180deg, var(--panel), var(--bg-2)); border:1px solid var(--line); border-radius:var(--r); padding:24px; box-shadow:var(--shadow)}
+.tip{position:relative; background:var(--panel); border-radius:var(--r); padding:16px 18px 16px 52px; color:var(--ink); border:1px solid var(--line)}
+.tip::before{content:"✦"; position:absolute; left:18px; top:14px; color:var(--honey); font-size:1.1rem}
+.tip b{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; color:var(--honey)}
+.facts{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px}
+.fact{background:linear-gradient(180deg, var(--panel), var(--bg-2)); border:1px solid var(--line); border-radius:var(--r); padding:22px; display:grid; gap:8px; align-content:start; box-shadow:var(--shadow)}
+.fact .ico{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; background:var(--panel-2); color:var(--honey); font-size:1.3rem; margin-bottom:4px}
 .fact h3{font-size:var(--s2)}
 .fact p{color:var(--muted)}
+.done-row{display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:36px}
+.done-row .hint{color:var(--faint); font-size:.9rem; font-weight:700}
+.btn.done-btn[aria-pressed="true"]{background:var(--good-bg); color:var(--good); box-shadow:inset 0 0 0 2px var(--sage-2)}
 
 /* Walkthrough */
-.walk{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:28px; align-items:start}
-.mini{border-radius:28px; border:10px solid var(--rail); padding:18px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; gap:14px; --card-w:38px; box-shadow:inset 0 0 0 1px var(--rail-2)}
-.mini .center{grid-column:1/-1; display:grid; justify-items:center; gap:10px; padding:8px 0}
-.mseat{background:rgba(0,0,0,.18); border:1px solid var(--felt-line); border-radius:12px; padding:10px 12px; display:grid; gap:6px; min-width:0}
-.mseat.out{opacity:.5}
-.mseat.hl{box-shadow:0 0 0 2px var(--brass)}
-.mseat .top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.mseat .nm{font-weight:700}
-.mseat .note{font-size:.85rem; color:var(--felt-muted); min-height:1.3em}
-.role{font-family:var(--f-mono); font-size:.68rem; font-weight:700; padding:2px 6px; border-radius:999px; background:var(--felt-line); color:var(--felt-ink)}
-.role.d{background:var(--brass); color:var(--brass-ink)}
-.potlabel{font-family:var(--f-mono); font-weight:700; background:rgba(0,0,0,.25); padding:4px 12px; border-radius:999px; font-size:.9rem}
-.walk-steps{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px}
-.walk-steps button{border:1px solid var(--line); background:var(--surface); color:var(--muted); border-radius:999px; padding:5px 11px; font-size:.82rem; font-weight:700; cursor:pointer}
-.walk-steps button[aria-current="step"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
-.walk-copy{display:grid; gap:12px}
+.walk{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:32px; align-items:start}
+.mini{border-radius:36px; padding:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px; --card-w:38px}
+.mini .center{grid-column:1/-1; display:grid; justify-items:center; gap:12px; padding:10px 0}
+.mseat{background:rgba(0,0,0,.2); border:1px solid var(--felt-line); border-radius:16px; padding:10px 12px; display:grid; gap:7px; min-width:0; transition:box-shadow .25s, opacity .25s}
+.mseat.out{opacity:.45}
+.mseat.hl{box-shadow:0 0 0 2px var(--honey), 0 0 22px rgba(242,180,90,.18)}
+.mseat .top{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.mseat .nm{font-weight:800}
+.mseat .note{font-size:.86rem; color:var(--felt-muted); min-height:1.3em}
+.av{width:26px; height:26px; border-radius:50%; display:inline-grid; place-items:center; flex:none; font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-weight:800; font-size:.85rem; color:#22160e; background:var(--av, var(--honey)); box-shadow:0 2px 0 rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.12)}
+.role{font-size:.68rem; font-weight:900; padding:2px 7px; border-radius:999px; background:var(--felt-line); color:var(--felt-ink); letter-spacing:.04em}
+.role.d{background:var(--card); color:var(--card-ink); box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.walk-steps{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px}
+.walk-steps button{border:0; background:var(--panel); color:var(--muted); border-radius:999px; padding:6px 12px; font-size:.84rem; font-weight:800; cursor:pointer; box-shadow:inset 0 0 0 1px var(--line)}
+.walk-steps button:hover{color:var(--ink)}
+.walk-steps button[aria-current="step"]{background:var(--honey); color:var(--honey-ink); box-shadow:0 2px 0 var(--honey-2)}
+.walk-copy{display:grid; gap:14px}
 .walk-copy h3{font-size:var(--s3)}
-.walk-actions{list-style:none; padding:0; margin:0; display:grid; gap:6px}
-.walk-actions li{display:flex; gap:10px; align-items:baseline; font-size:.95rem}
-.walk-actions li b{min-width:3.6em}
-.walk-nav{display:flex; gap:10px; margin-top:6px}
+.walk-copy > p{color:var(--muted)}
+.walk-actions{list-style:none; padding:14px 16px; margin:0; display:grid; gap:7px; background:var(--panel); border-radius:var(--r); border:1px solid var(--line)}
+.walk-actions li{display:flex; gap:10px; align-items:baseline; font-size:.97rem}
+.walk-actions li b{min-width:3.6em; color:var(--honey)}
+.walk-nav{display:flex; gap:10px; margin-top:4px}
 
 /* Actions grid */
-.acts{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px}
-.act{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:grid; gap:8px; align-content:start}
+.acts{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.act{background:linear-gradient(180deg, var(--panel), var(--bg-2)); border:1px solid var(--line); border-radius:var(--r); padding:22px; display:grid; gap:8px; align-content:start; box-shadow:var(--shadow)}
 .act h3{font-size:var(--s2); display:flex; align-items:center; gap:10px}
-.act .when{font-size:.86rem; font-family:var(--f-mono); color:var(--accent); font-weight:700}
+.act .when{font-size:.78rem; font-weight:900; color:var(--honey); letter-spacing:.08em; text-transform:uppercase}
 .act p{color:var(--muted)}
-.act .tok{width:14px; height:14px; border-radius:50%; flex:none}
+.act .tok{width:20px; height:20px; border-radius:50%; flex:none; background:radial-gradient(circle, var(--c) 0 46%, transparent 47%), repeating-conic-gradient(var(--c) 0 22.5deg, var(--card) 22.5deg 45deg); box-shadow:0 2px 0 rgba(0,0,0,.35)}
 
 /* Rankings */
 .ranks{display:grid; gap:10px}
-.rank-row{display:grid; grid-template-columns:2.4rem minmax(0,15rem) auto minmax(0,1fr) 5.2rem; gap:18px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px; --card-w:34px}
-.rank-row .n{font-family:var(--f-mono); font-weight:700; color:var(--muted); font-size:1.05rem}
+.rank-row{display:grid; grid-template-columns:2.6rem minmax(0,14rem) auto minmax(0,1fr) 5.4rem; gap:20px; align-items:center; background:linear-gradient(90deg, var(--panel), var(--bg-2)); border:1px solid var(--line); border-radius:var(--r); padding:12px 18px; --card-w:34px; transition:transform .15s, border-color .15s}
+.rank-row:hover{transform:translateX(4px); border-color:var(--line-2)}
+.rank-row .n{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-weight:800; color:var(--honey); font-size:1.4rem}
 .rank-row h3{font-size:var(--s1)}
-.rank-row .desc{color:var(--muted); font-size:.92rem}
-.rank-row .pct{text-align:right; font-family:var(--f-mono); font-size:.9rem; font-variant-numeric:tabular-nums}
-.rank-row .pct small{display:block; color:var(--muted); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; font-family:var(--f-body)}
-.rank-row .cards{padding:4px; border-radius:8px; background:var(--felt-2)}
+.rank-row .desc{color:var(--muted); font-size:.94rem}
+.rank-row .pct{text-align:right; font-weight:800; font-size:.95rem; font-variant-numeric:tabular-nums}
+.rank-row .pct small{display:block; color:var(--faint); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; font-weight:800}
+.rank-row .cards{padding:6px 7px; border-radius:12px; background:var(--felt-2); box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
 
 /* Starting hands grid */
-.sh{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr); gap:32px; align-items:start}
-.grid-scroll{overflow-x:auto; padding-bottom:4px}
+.sh{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr); gap:36px; align-items:start}
+.grid-scroll{overflow-x:auto; padding:14px; border-radius:var(--r); background:var(--panel); border:1px solid var(--line)}
 .hgrid{display:grid; grid-template-columns:repeat(13, minmax(28px, 40px)); gap:3px; width:max-content}
-.hcell{aspect-ratio:1; border:0; border-radius:5px; font-family:var(--f-mono); font-size:clamp(.56rem, 1.4vw, .72rem); font-weight:700; cursor:pointer; display:grid; place-items:center; padding:0; letter-spacing:-.03em}
+.hcell{aspect-ratio:1; border:0; border-radius:7px; font-size:clamp(.56rem, 1.4vw, .72rem); font-weight:800; cursor:pointer; display:grid; place-items:center; padding:0; letter-spacing:-.03em; transition:transform .12s}
+.hcell:hover{transform:scale(1.12); position:relative; z-index:1}
 .hcell[data-t="1"]{background:var(--t1); color:var(--t1-ink)}
 .hcell[data-t="2"]{background:var(--t2); color:var(--t2-ink)}
 .hcell[data-t="3"]{background:var(--t3); color:var(--t3-ink)}
 .hcell[data-t="4"]{background:var(--t4); color:var(--t4-ink)}
 .hcell[data-t="5"]{background:var(--t5); color:var(--t5-ink)}
-.hcell[aria-pressed="true"]{outline:3px solid var(--chip); outline-offset:1px}
-.legend{display:grid; gap:8px}
-.legend div{display:flex; gap:10px; align-items:flex-start; font-size:.93rem}
-.legend i{width:18px; height:18px; border-radius:4px; flex:none; margin-top:3px}
-.legend b{font-family:var(--f-display)}
-.hand-detail{margin-top:18px; --card-w:44px}
-.hand-detail h3{font-size:var(--s3); margin:10px 0 6px}
+.hcell[aria-pressed="true"]{outline:3px solid var(--card); outline-offset:1px; position:relative; z-index:2}
+.legend{display:grid; gap:9px}
+.legend div{display:flex; gap:10px; align-items:flex-start; font-size:.95rem}
+.legend i{width:18px; height:18px; border-radius:6px; flex:none; margin-top:4px}
+.legend b{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1}
+.hand-detail{margin-top:20px; --card-w:48px}
+.hand-detail h3{font-size:var(--s3); margin:12px 0 6px}
 
 /* Odds */
-.outs-table{width:100%; border-collapse:collapse; font-size:.95rem}
-.outs-table th,.outs-table td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--line)}
-.outs-table th{font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.outs-table{width:100%; border-collapse:collapse; font-size:.97rem}
+.outs-table th,.outs-table td{text-align:left; padding:10px 8px; border-bottom:1px dashed var(--line)}
+.outs-table th{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); font-weight:900}
 .outs-table td.num{text-align:right}
-.calc{display:grid; gap:14px}
+.calc{display:grid; gap:16px}
 .calc .fields{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
-.field{display:grid; gap:5px}
-.field label{font-size:.82rem; font-weight:700; color:var(--muted)}
-.field input,.field select{width:100%; min-width:0; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink)}
+.field{display:grid; gap:6px}
+.field label{font-size:.84rem; font-weight:800; color:var(--muted)}
+.field input,.field select{width:100%; min-width:0; padding:11px 12px; border:1px solid var(--line-2); border-radius:12px; background:var(--bg); color:var(--ink); font-weight:700}
 .meter{display:grid; gap:8px}
-.bar{height:12px; background:var(--surface-2); border-radius:999px; position:relative; overflow:hidden}
-.bar > span{position:absolute; inset:0 auto 0 0; border-radius:999px}
-.verdict{font-family:var(--f-display); font-size:var(--s2); font-weight:700}
+.bar{height:12px; background:var(--bg); border-radius:999px; position:relative; overflow:hidden; box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.bar > span{position:absolute; inset:0 auto 0 0; border-radius:999px; transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.verdict{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-size:var(--s2); font-weight:700}
 .verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
 
 /* Quiz */
-.tabs{display:inline-flex; background:var(--surface-2); border-radius:999px; padding:4px; gap:4px; margin-bottom:18px}
-.tabs button{border:0; background:transparent; border-radius:999px; padding:7px 14px; font-weight:700; color:var(--muted); cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.quiz{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:24px; align-items:start}
-.qtable{border-radius:24px; border:10px solid var(--rail); padding:20px; display:grid; gap:18px; --card-w:clamp(40px, 7vw, 54px)}
+.tabs{display:inline-flex; background:var(--panel); border-radius:999px; padding:5px; gap:4px; margin-bottom:20px; border:1px solid var(--line)}
+.tabs button{border:0; background:transparent; border-radius:999px; padding:8px 16px; font-weight:800; color:var(--muted); cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--honey); color:var(--honey-ink); box-shadow:0 2px 0 var(--honey-2)}
+.quiz{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:26px; align-items:start}
+.qtable{border-radius:36px; padding:22px; display:grid; gap:18px; --card-w:clamp(40px, 7vw, 56px)}
 .qrow{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
 .qrow .who{display:grid; gap:2px; min-width:7rem}
-.qrow .who b{font-family:var(--f-display); font-size:var(--s1)}
-.qrow .who span{font-size:.88rem; color:var(--felt-muted); min-height:1.3em}
-.qrow.win .who b::after{content:" · wins"; color:var(--brass)}
-.qboard{display:grid; justify-items:center; gap:6px; padding:14px 0; border-block:1px dashed var(--felt-line)}
+.qrow .who b{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-size:var(--s1)}
+.qrow .who span{font-size:.9rem; color:var(--felt-muted); min-height:1.3em}
+.qrow.win .who b::after{content:" · wins"; color:var(--honey)}
+.qboard{display:grid; justify-items:center; gap:8px; padding:16px 0; border-block:2px dashed var(--felt-line)}
 .qopts{display:flex; flex-wrap:wrap; gap:8px}
 .qopts .btn{flex:1 1 auto}
 .qopts.names{display:grid; grid-template-columns:repeat(2, minmax(0,1fr))}
-.qopts .btn.right{background:var(--good); color:var(--accent-ink)}
-.qopts .btn.wrong{background:var(--bad); color:var(--bad-ink)}
+.qopts .btn.right{background:var(--sage); color:#13241a; box-shadow:0 3px 0 var(--sage-2); opacity:1}
+.qopts .btn.wrong{background:var(--rust); color:var(--rust-ink); box-shadow:0 3px 0 var(--rust-2); opacity:1}
 .feedback{min-height:3em}
 .feedback h3{font-size:var(--s2)}
+.feedback p{color:var(--muted)}
 .feedback.ok h3{color:var(--good)} .feedback.no h3{color:var(--bad)}
-.score{display:flex; gap:18px; font-family:var(--f-mono); font-size:.9rem; color:var(--muted)}
-.score b{color:var(--ink)}
+.score{display:flex; flex-wrap:wrap; gap:8px}
+.score span{background:var(--bg); border-radius:999px; padding:5px 12px; font-size:.86rem; color:var(--muted); font-weight:700}
+.score b{color:var(--ink); font-variant-numeric:tabular-nums}
 
 /* Play table */
-.play{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr); gap:22px; align-items:start}
-.ptable{border-radius:36px; border:12px solid var(--rail); box-shadow:inset 0 0 0 1px var(--rail-2), 0 10px 30px rgba(0,0,0,.18); padding:18px; display:grid; gap:16px}
+.play{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr); gap:24px; align-items:start}
+.ptable{border-radius:48px; border-width:16px; padding:20px; display:grid; gap:16px; position:relative}
 .seats-top{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
-.seat{background:rgba(0,0,0,.2); border:1px solid var(--felt-line); border-radius:14px; padding:10px; display:grid; gap:6px; min-width:0; position:relative; transition:box-shadow .2s, opacity .2s; --card-w:34px}
-.seat.turn{box-shadow:0 0 0 3px var(--brass)}
+.seat{background:rgba(0,0,0,.2); border:1px solid var(--felt-line); border-radius:18px; padding:11px; display:grid; gap:6px; min-width:0; position:relative; transition:box-shadow .25s, opacity .25s, transform .25s; --card-w:34px}
+.seat.turn{box-shadow:0 0 0 3px var(--honey), 0 0 26px rgba(242,180,90,.25)}
 .seat.out{opacity:.45}
-.seat.winner{box-shadow:0 0 0 3px var(--brass), 0 0 24px rgba(209,165,76,.35)}
+.seat.winner{box-shadow:0 0 0 3px var(--honey), 0 0 30px rgba(242,180,90,.4); transform:translateY(-2px)}
 .seat .top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.seat .nm{font-weight:700; font-family:var(--f-display); font-size:1.05rem}
-.seat .style{font-size:.74rem; color:var(--felt-muted)}
-.seat .stack{font-family:var(--f-mono); font-size:.88rem; color:var(--felt-ink)}
-.seat .last{font-size:.82rem; color:var(--felt-muted); min-height:1.25em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.seat .hn{font-size:.8rem; color:var(--brass); font-weight:700; min-height:1.2em}
-.betchip{display:inline-flex; align-items:center; gap:5px; font-family:var(--f-mono); font-size:.8rem; font-weight:700}
-.betchip::before{content:""; width:12px; height:12px; border-radius:50%; background:var(--chip); box-shadow:inset 0 0 0 2px var(--chip), inset 0 0 0 3px var(--card)}
-.pcenter{display:grid; justify-items:center; gap:10px; padding:6px 0; --card-w:clamp(42px, 7.4vw, 56px)}
-.pcenter .msg{font-family:var(--f-display); font-size:var(--s1); text-align:center; min-height:1.5em; color:var(--felt-ink); max-width:32rem}
-.me{--card-w:clamp(50px, 9vw, 64px)}
-.me .seat{--card-w:inherit; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px}
+.seat .nm{font-weight:800; font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-size:1.05rem}
+.seat .style{font-size:.76rem; color:var(--felt-muted); font-weight:700}
+.seat .stack{font-size:.9rem; color:var(--felt-ink); font-weight:800; font-variant-numeric:tabular-nums}
+.seat .last{font-size:.84rem; color:var(--felt-muted); min-height:1.3em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.seat .hn{font-size:.82rem; color:var(--honey); font-weight:800; min-height:1.25em}
+.betchip{display:inline-flex; align-items:center; gap:6px; font-size:.84rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--felt-ink)}
+.betchip::before{content:""; width:15px; height:15px; border-radius:50%; background:radial-gradient(circle, var(--rust) 0 46%, transparent 47%), repeating-conic-gradient(var(--rust) 0 22.5deg, var(--card) 22.5deg 45deg); box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.pcenter{display:grid; justify-items:center; gap:12px; padding:8px 0; --card-w:clamp(42px, 7.4vw, 58px)}
+.pcenter .msg{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-size:var(--s1); text-align:center; min-height:1.5em; color:var(--felt-ink); max-width:32rem}
+.me{--card-w:clamp(52px, 9vw, 66px)}
+.me .seat{--card-w:inherit; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:18px; padding:14px 16px; background:rgba(0,0,0,.26)}
 .me .info{display:grid; gap:3px; min-width:0}
 .controls{display:grid; gap:12px}
-.ctrl-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px}
-.ctrl-row .btn{justify-content:center; padding:12px 10px}
-.raise-row{display:grid; gap:8px; background:rgba(0,0,0,.18); border-radius:12px; padding:10px 12px}
-.raise-row input[type=range]{width:100%; accent-color:var(--brass)}
+.ctrl-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+.ctrl-row .btn{padding:13px 10px; font-size:1.02rem}
+.raise-row{display:grid; gap:8px; background:rgba(0,0,0,.2); border-radius:16px; padding:12px 14px}
+.raise-row input[type=range]{width:100%; accent-color:var(--honey)}
 .quick{display:flex; flex-wrap:wrap; gap:6px}
-.quick button{flex:1 1 auto; border:1px solid var(--felt-line); background:transparent; color:var(--felt-ink); border-radius:999px; padding:5px 8px; font-size:.8rem; font-weight:700; cursor:pointer}
+.quick button{flex:1 1 auto; border:0; box-shadow:inset 0 0 0 1.5px var(--felt-line); background:transparent; color:var(--felt-ink); border-radius:999px; padding:6px 8px; font-size:.82rem; font-weight:800; cursor:pointer}
 .quick button:hover{background:rgba(255,255,255,.08)}
-.wait{font-size:.92rem; color:var(--felt-muted); text-align:center; padding:12px 0}
-.coach{display:grid; gap:14px}
+.wait{font-size:.95rem; color:var(--felt-muted); text-align:center; padding:12px 0; font-weight:700}
+.coach{display:grid; gap:16px}
 .coach .panel{display:grid; gap:12px}
 .coach h3{font-size:var(--s2); display:flex; justify-content:space-between; align-items:center; gap:10px}
-.switch{display:inline-flex; align-items:center; gap:8px; font-family:var(--f-body); font-size:.85rem; font-weight:700; color:var(--muted); cursor:pointer}
-.switch input{accent-color:var(--accent); width:18px; height:18px}
+.coach h3 .who{display:flex; align-items:center; gap:10px}
+.switch{display:inline-flex; align-items:center; gap:8px; font-family:var(--f-body); font-size:.86rem; font-weight:800; color:var(--muted); cursor:pointer}
+.switch input{accent-color:var(--sage); width:18px; height:18px}
 .cline{display:grid; gap:2px}
-.cline .k{font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.cline .k{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); font-weight:900}
 .cline .v{font-size:.98rem}
-.cline .v strong{font-family:var(--f-display); font-size:1.1rem}
-.advice{border-radius:8px; padding:10px 12px; background:var(--accent-soft); color:var(--ink); font-size:.95rem}
-.log{max-height:260px; overflow-y:auto; font-size:.86rem; display:grid; gap:3px; padding-right:4px}
-.log .st{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:8px; font-weight:700}
-.log .me-l{color:var(--accent); font-weight:700}
-.log .win-l{color:var(--warn); font-weight:700}
+.cline .v strong{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-size:1.15rem; color:var(--honey)}
+.cline .v span[style]{color:var(--muted)!important}
+.advice{border-radius:14px; padding:12px 14px; background:var(--good-bg); color:var(--ink); font-size:.96rem; border:1px solid rgba(156,197,161,.25)}
+.log{max-height:280px; overflow-y:auto; font-size:.88rem; display:grid; gap:3px; padding-right:6px; color:var(--muted)}
+.log .st{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-top:10px; font-weight:900}
+.log .me-l{color:var(--sage); font-weight:800}
+.log .win-l{color:var(--honey); font-weight:800}
 
 /* Glossary */
-.gloss{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 40px; margin:0}
-.gloss div{padding:14px 0; border-bottom:1px solid var(--line); display:grid; gap:3px}
-.gloss dt{font-family:var(--f-display); font-weight:700; font-size:var(--s1)}
+.gloss{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 44px; margin:0}
+.gloss div{padding:15px 0; border-bottom:1px dashed var(--line); display:grid; gap:3px}
+.gloss dt{font-family:var(--f-display); font-variation-settings:"SOFT" 100, "WONK" 1; font-weight:700; font-size:var(--s1); color:var(--honey)}
 .gloss dd{margin:0; color:var(--muted)}
-footer{padding-block:36px; color:var(--muted); font-size:.9rem}
+footer{padding-block:40px 48px; color:var(--faint); font-size:.9rem; border-top:2px dashed var(--line)}
 footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
 
+@media (max-width: 1240px){ #progTxt{display:none} }
 @media (max-width: 900px){
   .play{grid-template-columns:minmax(0,1fr)}
   .walk, .quiz, .sh{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width: 760px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr); padding-block:36px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr); padding-block:40px 52px; gap:36px}
   .two{grid-template-columns:minmax(0,1fr)}
   .acts{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .rank-row{grid-template-columns:2rem minmax(0,1fr) auto; gap:8px 12px}
+  .rank-row{grid-template-columns:2.2rem minmax(0,1fr) auto; gap:8px 12px}
   .rank-row .cards{grid-column:2 / -1; grid-row:2; width:max-content}
   .rank-row .desc{grid-column:2 / -1; grid-row:3}
   .rank-row .pct{grid-column:3; grid-row:1}
   .gloss{grid-template-columns:minmax(0,1fr)}
   .calc .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .section{padding-block:52px}
+  .section{padding-block:60px}
 }
 @media (max-width: 520px){
   .acts{grid-template-columns:minmax(0,1fr)}
   .seats-top{gap:6px}
-  .seat{padding:8px; --card-w:28px}
-  .seat .nm{font-size:.95rem}
-  .ptable{padding:12px; border-width:9px; border-radius:26px}
-  .mini{--card-w:30px; padding:12px}
-  .qopts.names{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .seat{padding:8px; --card-w:28px; border-radius:14px}
+  .seat .nm{font-size:.92rem}
+  .av{width:22px; height:22px; font-size:.75rem}
+  .ptable{padding:12px; border-width:11px; border-radius:30px}
+  .mini{--card-w:30px; padding:12px; border-radius:26px}
+  .qtable{border-radius:26px; padding:16px}
+  .demo{padding:20px}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .card,.btn{transition:none}
+  .card,.btn,.bar > span,.progress-pill .track span{transition:none}
   .card.deal{animation:none}
 }
 </style>
@@ -329,6 +349,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Hold'em School</a>
+    <div class="progress-pill" aria-live="polite"><span class="track"><span id="progBar"></span></span><span id="progTxt">0 of 6 chapters</span></div>
     <nav class="nav" aria-label="Sections">
       <a href="#basics">Basics</a>
       <a href="#walkthrough">A full hand</a>
@@ -343,20 +364,21 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
 </header>
 
 <main id="top">
-  <section class="hero felt">
+  <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow" style="color:var(--felt-muted)">Texas Hold'em, from zero</p>
-        <h1>Two cards in your hand. Five on the table. <em>Make the best five.</em></h1>
-        <p class="lede">Learn the rules, the hand rankings and the thinking behind good decisions. Then practise against three bots with a coach that explains your odds on every move. Play money only.</p>
+        <p class="eyebrow">Texas Hold'em for beginners</p>
+        <h1>Pull up a chair. <em>Let's learn Hold'em.</em></h1>
+        <p class="lede">A friendly, step-by-step way to learn Texas Hold'em. Six short chapters cover the rules, the hands and the thinking. Then play a few rounds against three bots while a coach talks you through your odds.</p>
         <div class="actions">
-          <a class="btn brass" href="#basics">Start lesson 1</a>
-          <a class="btn ghost" href="#play">Go to the practice table</a>
+          <a class="btn brass" href="#basics">Start chapter 1</a>
+          <a class="btn ghost" href="#play">Take a seat at the table</a>
         </div>
+        <div class="perks"><span>Six short chapters</span><span>Quizzes that explain</span><span>Play chips only</span></div>
       </div>
-      <div class="demo" aria-live="polite">
+      <div class="demo felt rail" aria-live="polite">
         <div class="demo-row">
-          <div class="demo-group"><span class="demo-label">Your hole cards</span><div class="cards" id="demoHole"></div></div>
+          <div class="demo-group"><span class="demo-label">Your hole cards</span><div class="cards fan" id="demoHole"></div></div>
           <div class="demo-group"><span class="demo-label">The board</span><div class="cards" id="demoBoard"></div></div>
         </div>
         <div class="demo-result">
@@ -372,16 +394,17 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow lesson-no"><span>1</span>The goal</p>
-        <h2>How you win a hand</h2>
+        <h2>How you <span class="sq">win</span> a hand</h2>
         <p>Every hand, you try to win the pot: all the chips the players have bet. There are exactly two ways to do it.</p>
       </div>
       <div class="facts">
-        <div class="fact"><h3>You get 2 cards</h3><p>Your <b>hole cards</b> are dealt face down. Only you see them.</p></div>
-        <div class="fact"><h3>Everyone shares 5</h3><p>Five <b>community cards</b> are dealt face up in the middle, in three stages: 3, then 1, then 1.</p></div>
-        <div class="fact"><h3>Best 5 of 7 wins</h3><p>Your hand is the best five-card combination from your 2 cards plus the 5 on the board. Use both, one or none of yours.</p></div>
-        <div class="fact"><h3>Or make them fold</h3><p>If everyone else folds, you win the pot without showing your cards. That's why bluffing exists.</p></div>
+        <div class="fact"><span class="ico">♠</span><h3>You get 2 cards</h3><p>Your <b>hole cards</b> are dealt face down. Only you see them.</p></div>
+        <div class="fact"><span class="ico" style="color:var(--rust)">♥</span><h3>Everyone shares 5</h3><p>Five <b>community cards</b> are dealt face up in the middle, in three stages: 3, then 1, then 1.</p></div>
+        <div class="fact"><span class="ico">♣</span><h3>Best 5 of 7 wins</h3><p>Your hand is the best five-card combination from your 2 cards plus the 5 on the board. Use both, one or none of yours.</p></div>
+        <div class="fact"><span class="ico" style="color:var(--rust)">♦</span><h3>Or make them fold</h3><p>If everyone else folds, you win the pot without showing your cards. That's why bluffing exists.</p></div>
       </div>
       <div class="tip" style="margin-top:22px; max-width:46rem"><b>Only five cards count.</b> If two players both have a pair of Kings, the next-highest cards (the <i>kickers</i>) decide the winner. If all five cards tie, the pot is split.</div>
+      <div class="done-row"><button class="btn brass done-btn" type="button" data-lesson="basics" data-next="walkthrough" aria-pressed="false">Got it, next chapter</button><span class="hint">Chapter 1 of 6</span></div>
     </div>
   </section>
 
@@ -390,11 +413,11 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow lesson-no"><span>2</span>The order of play</p>
-        <h2>Follow one hand from start to finish</h2>
+        <h2>Follow one hand from <span class="sq">start to finish</span></h2>
         <p>Four players, blinds of 5 and 10. Step through each stage and watch who acts when.</p>
       </div>
       <div class="walk">
-        <div class="mini felt" id="miniTable"></div>
+        <div class="mini felt rail" id="miniTable"></div>
         <div>
           <div class="walk-steps" id="walkSteps" role="list"></div>
           <div class="walk-copy" aria-live="polite">
@@ -408,6 +431,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
           </div>
         </div>
       </div>
+      <div class="done-row"><button class="btn brass done-btn" type="button" data-lesson="walkthrough" data-next="actions" aria-pressed="false">Got it, next chapter</button><span class="hint">Chapter 2 of 6</span></div>
     </div>
   </section>
 
@@ -416,18 +440,19 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow lesson-no"><span>3</span>Your turn</p>
-        <h2>The six things you can do</h2>
+        <h2>The <span class="sq">six things</span> you can do</h2>
         <p>When it's your turn, what you're allowed to do depends on one question: has anyone bet yet in this round?</p>
       </div>
       <div class="acts">
-        <div class="act"><h3><span class="tok" style="background:var(--muted)"></span>Fold</h3><span class="when">Anytime someone has bet</span><p>Throw your cards away. You lose what you've already put in but nothing more.</p></div>
-        <div class="act"><h3><span class="tok" style="background:var(--accent)"></span>Check</h3><span class="when">Only if nobody has bet</span><p>Pass the action without betting. You stay in the hand for free.</p></div>
-        <div class="act"><h3><span class="tok" style="background:var(--accent)"></span>Call</h3><span class="when">Someone has bet</span><p>Match the current bet to stay in. Bet is 40? You put in 40.</p></div>
-        <div class="act"><h3><span class="tok" style="background:var(--chip)"></span>Bet</h3><span class="when">Only if nobody has bet</span><p>Put chips in first. The minimum is one big blind.</p></div>
-        <div class="act"><h3><span class="tok" style="background:var(--chip)"></span>Raise</h3><span class="when">Someone has bet</span><p>Increase the bet. A raise must be at least as big as the last bet or raise. 20 raised to 60 means the next raise is to 100 or more.</p></div>
-        <div class="act"><h3><span class="tok" style="background:var(--brass)"></span>All-in</h3><span class="when">Anytime</span><p>Bet every chip you have. If others bet more than you can match, a side pot is made that you can't win.</p></div>
+        <div class="act"><h3><span class="tok" style="--c:var(--faint)"></span>Fold</h3><span class="when">Anytime someone has bet</span><p>Throw your cards away. You lose what you've already put in but nothing more.</p></div>
+        <div class="act"><h3><span class="tok" style="--c:var(--sage)"></span>Check</h3><span class="when">Only if nobody has bet</span><p>Pass the action without betting. You stay in the hand for free.</p></div>
+        <div class="act"><h3><span class="tok" style="--c:var(--sage)"></span>Call</h3><span class="when">Someone has bet</span><p>Match the current bet to stay in. Bet is 40? You put in 40.</p></div>
+        <div class="act"><h3><span class="tok" style="--c:var(--rust)"></span>Bet</h3><span class="when">Only if nobody has bet</span><p>Put chips in first. The minimum is one big blind.</p></div>
+        <div class="act"><h3><span class="tok" style="--c:var(--rust)"></span>Raise</h3><span class="when">Someone has bet</span><p>Increase the bet. A raise must be at least as big as the last bet or raise. 20 raised to 60 means the next raise is to 100 or more.</p></div>
+        <div class="act"><h3><span class="tok" style="--c:var(--honey)"></span>All-in</h3><span class="when">Anytime</span><p>Bet every chip you have. If others bet more than you can match, a side pot is made that you can't win.</p></div>
       </div>
       <div class="tip" style="margin-top:22px; max-width:46rem"><b>A betting round ends</b> when everyone still in the hand has acted and put in the same amount, or is all-in.</div>
+      <div class="done-row"><button class="btn brass done-btn" type="button" data-lesson="actions" data-next="rankings" aria-pressed="false">Got it, next chapter</button><span class="hint">Chapter 3 of 6</span></div>
     </div>
   </section>
 
@@ -436,11 +461,12 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow lesson-no"><span>4</span>Hand rankings</p>
-        <h2>Which hand beats which</h2>
+        <h2>Which hand <span class="sq">beats</span> which</h2>
         <p>From strongest to weakest. The percentages show how often you end up with each hand using all 7 cards. Rarer hands rank higher.</p>
       </div>
       <div class="ranks" id="ranks"></div>
       <div class="tip" style="margin-top:22px; max-width:46rem"><b>Suits never rank.</b> A flush in hearts is no better than one in spades. An Ace can be high (10-J-Q-K-A) or low (A-2-3-4-5) in a straight, but a straight can't wrap around (Q-K-A-2-3 is not a straight).</div>
+      <div class="done-row"><button class="btn brass done-btn" type="button" data-lesson="rankings" data-next="starting" aria-pressed="false">Got it, next chapter</button><span class="hint">Chapter 4 of 6</span></div>
     </div>
   </section>
 
@@ -449,7 +475,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow lesson-no"><span>5</span>Starting hands &amp; position</p>
-        <h2>Which two cards are worth playing</h2>
+        <h2>Which two cards are <span class="sq">worth playing</span></h2>
         <p>Most hands should be folded before the flop. Tap any square. Pairs run down the diagonal. Suited hands (s) are above it, offsuit hands (o) below.</p>
       </div>
       <div class="sh">
@@ -467,6 +493,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
         </div>
       </div>
       <p style="margin-top:18px; color:var(--muted); font-size:.88rem; max-width:46rem">Tiers come from the Chen formula, a simple scoring system for two-card hands. It's a starting guide for a full table, not a fixed law.</p>
+      <div class="done-row"><button class="btn brass done-btn" type="button" data-lesson="starting" data-next="odds" aria-pressed="false">Got it, next chapter</button><span class="hint">Chapter 5 of 6</span></div>
     </div>
   </section>
 
@@ -475,7 +502,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow lesson-no"><span>6</span>Outs &amp; pot odds</p>
-        <h2>Should you call? Compare two numbers</h2>
+        <h2>Should you call? Compare <span class="sq">two numbers</span></h2>
         <p><b>Outs</b> are the unseen cards that would give you the winning hand. <b>Pot odds</b> tell you how often you need to win for a call to pay off. If your chance of hitting is bigger than the pot odds, calling makes money in the long run.</p>
       </div>
       <div class="two">
@@ -508,14 +535,15 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
           </div>
           <div class="meter">
             <div style="display:flex; justify-content:space-between; font-size:.9rem"><span>You need to win</span><b class="num" id="cNeed">–</b></div>
-            <div class="bar"><span id="cNeedBar" style="background:var(--chip)"></span></div>
+            <div class="bar"><span id="cNeedBar" style="background:var(--rust)"></span></div>
             <div style="display:flex; justify-content:space-between; font-size:.9rem"><span>Chance you hit</span><b class="num" id="cHit">–</b></div>
-            <div class="bar"><span id="cHitBar" style="background:var(--accent)"></span></div>
+            <div class="bar"><span id="cHitBar" style="background:var(--sage)"></span></div>
           </div>
           <p class="verdict" id="cVerdict"></p>
           <p style="color:var(--muted); font-size:.92rem" id="cExplain"></p>
         </form>
       </div>
+      <div class="done-row"><button class="btn brass done-btn" type="button" data-lesson="odds" data-next="quiz" aria-pressed="false">Got it, next chapter</button><span class="hint">Chapter 6 of 6</span></div>
     </div>
   </section>
 
@@ -524,7 +552,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Practice</p>
-        <h2>Read the board</h2>
+        <h2>Read the <span class="sq">board</span></h2>
         <p>Spotting the winner fast is the most useful skill for a new player. Answer, then see the five cards that made each hand.</p>
       </div>
       <div class="tabs" role="tablist">
@@ -532,7 +560,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
         <button role="tab" id="tabName" aria-selected="false" type="button">Name the hand</button>
       </div>
       <div class="quiz">
-        <div class="qtable felt" id="qTable"></div>
+        <div class="qtable felt rail" id="qTable"></div>
         <div class="panel" style="display:grid; gap:14px">
           <div class="qopts" id="qOpts"></div>
           <div class="feedback" id="qFeedback" aria-live="polite"></div>
@@ -548,14 +576,14 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Practice table</p>
-        <h2>Play against three bots</h2>
+        <h2>Play against <span class="sq">three bots</span></h2>
         <p>No-limit Hold'em, blinds 5/10, everyone starts with 1,000 play chips. Each bot has its own style. The coach works out your odds while you think. Turn it off when you're ready.</p>
       </div>
       <div class="play">
-        <div class="ptable felt">
+        <div class="ptable felt rail">
           <div class="seats-top" id="seatsTop"></div>
           <div class="pcenter">
-            <span class="potlabel num" id="potLabel">Pot 0</span>
+            <span class="potlabel"><span class="stack3"><i class="chipdot" style="--c:var(--rust)"></i><i class="chipdot" style="--c:var(--dusk)"></i><i class="chipdot" style="--c:var(--honey)"></i></span><span id="potLabel">Pot 0</span></span>
             <div class="cards" id="pBoard"></div>
             <p class="msg" id="pMsg" aria-live="polite"></p>
           </div>
@@ -585,7 +613,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
         </div>
         <aside class="coach">
           <div class="panel">
-            <h3>Coach <label class="switch"><input type="checkbox" id="coachOn" checked> On</label></h3>
+            <h3><span class="who"><span class="av" style="--av:var(--sage)">C</span>Coach</span> <label class="switch"><input type="checkbox" id="coachOn" checked> On</label></h3>
             <div id="coachBody" aria-live="polite"></div>
           </div>
           <div class="panel">
@@ -602,7 +630,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Reference</p>
-        <h2>Words you'll hear at the table</h2>
+        <h2>Words you'll hear at <span class="sq">the table</span></h2>
       </div>
       <dl class="gloss" id="gloss"></dl>
     </div>
@@ -611,7 +639,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
 
 <footer>
   <div class="wrap">
-    <span>Hold'em School · play chips only, no real money.</span>
+    <span>Hold'em School · a cozy place to learn. Play chips only, no real money.</span>
     <span>Tip: the coach's percentages assume opponents hold random cards. Real players who bet big usually hold better than random.</span>
   </div>
 </footer>
@@ -786,6 +814,7 @@ function heroDeal(){
 $('#demoDeal').addEventListener('click', heroDeal);
 
 /* ---------- Walkthrough ---------- */
+const AV = {You:'var(--honey)', Mara:'var(--rust)', Dev:'var(--dusk)', Otto:'var(--sage)'};
 const W_SEATS = [
   {name:'Mara', role:'SB', cards:'Qc 7h'},
   {name:'Dev', role:'BB', cards:'8s 3d'},
@@ -828,7 +857,7 @@ function renderWalk(){
     } else cards = backHTML() + backHTML();
     const note = st.show && !out ? evaluate(hole.concat(board)).name : (st.notes[s.name] || (out ? 'Folded' : ''));
     return `<div class="mseat ${out ? 'out' : ''} ${st.hl.includes(s.name) ? 'hl' : ''}">
-      <div class="top"><span class="nm">${s.name}</span><span class="role ${s.role==='D' ? 'd' : ''}">${s.role}</span></div>
+      <div class="top"><span class="av" style="--av:${AV[s.name]}">${s.name[0]}</span><span class="nm">${s.name}</span><span class="role ${s.role==='D' ? 'd' : ''}">${s.role}</span></div>
       <div class="cards" style="min-height:calc(var(--card-w)*1.4)">${cards}</div>
       <div class="note">${note}</div></div>`;
   };
@@ -836,7 +865,7 @@ function renderWalk(){
   const boardCards = board.map(c => cardHTML(c, showBest ? (new Set(showBest.map(key)).has(key(c)) ? 'best' : 'dim') : '')).join('');
   const slots = Array.from({length: 5 - board.length}, slotHTML).join('');
   $('#miniTable').innerHTML = seatHTML(W_SEATS[0]) + seatHTML(W_SEATS[1]) +
-    `<div class="center"><div class="cards">${boardCards}${slots}</div><span class="potlabel num">Pot ${st.pot}</span></div>` +
+    `<div class="center"><div class="cards">${boardCards}${slots}</div><span class="potlabel"><span class="stack3"><i class="chipdot" style="--c:var(--rust)"></i><i class="chipdot" style="--c:var(--dusk)"></i><i class="chipdot" style="--c:var(--honey)"></i></span><span>Pot ${st.pot}</span></span></div>` +
     seatHTML(W_SEATS[2]) + seatHTML(W_SEATS[3]);
   $('#walkSteps').innerHTML = WALK.map((w,i) => `<button type="button" role="listitem" data-i="${i}" ${i===walkStep ? 'aria-current="step"' : ''}>${i+1}. ${w.tab}</button>`).join('');
   $('#walkTitle').textContent = st.title;
@@ -887,7 +916,7 @@ function showHand(i, j){
   selectedHand = h.label;
   document.querySelectorAll('.hcell').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === h.label));
   const combos = i === j ? 6 : i < j ? 4 : 12;
-  $('#handDetail').innerHTML = `<div class="cards">${cardHTML(h.c1)}${cardHTML(h.c2)}</div>
+  $('#handDetail').innerHTML = `<div class="cards fan">${cardHTML(h.c1)}${cardHTML(h.c2)}</div>
     <h3>${startName(h.c1, h.c2)}</h3>
     <p><b>${t.name}</b> · Chen score <span class="num">${sc}</span> · ${combos} ways to be dealt it</p>
     <p style="color:var(--muted); margin-top:6px">${t.advice}</p>`;
@@ -1252,14 +1281,14 @@ function seatHTML(p){
   const status = p.won > 0 && G.street === 'done' ? `Wins ${p.won}` : p.last;
   const betLine = p.bet > 0 && G.street !== 'done' ? `<span class="betchip">${p.bet}</span>` : '';
   if (p.human){
-    return `<div class="${cls}"><div class="cards" style="min-height:calc(var(--card-w)*1.4)">${cards}</div>
-      <div class="info"><div class="top"><span class="nm">You</span>${roles}${betLine}</div>
+    return `<div class="${cls}"><div class="cards fan" style="min-height:calc(var(--card-w)*1.4)">${cards}</div>
+      <div class="info"><div class="top"><span class="av" style="--av:var(--honey)">Y</span><span class="nm">You</span>${roles}${betLine}</div>
       <span class="stack">${fmt(p.chips)} chips</span>
       <span class="hn">${p.hole.length && !p.folded && G.board.length >= 3 ? evaluate(p.hole.concat(G.board)).name : p.hole.length && !p.folded ? startName(p.hole[0], p.hole[1]) : ''}</span>
       <span class="last">${esc(status)}</span></div></div>`;
   }
   return `<div class="${cls}">
-    <div class="top"><span class="nm">${p.name}</span>${roles}</div>
+    <div class="top"><span class="av" style="--av:${AV[p.name]}">${p.name[0]}</span><span class="nm">${p.name}</span>${roles}</div>
     <span class="style">${p.style}</span>
     <span class="stack">${fmt(p.chips)}</span>
     <div class="cards" style="min-height:calc(var(--card-w)*1.4)">${cards}</div>
@@ -1407,7 +1436,7 @@ function coachTurn(){
       advice += ' But this is a weak starting hand. It often makes a second-best hand after the flop, which costs more chips later. Call only when it\'s this cheap, and be ready to let it go.';
     }
     $('#coachEq').innerHTML = `<div class="cline"><span class="k">Chance to win</span><span class="v"><b class="num">${pct(eq)}</b> against ${opp} opponent${opp > 1 ? 's\'' : '\'s'} random cards</span></div>
-      <div class="bar" style="margin:4px 0 10px"><span style="width:${pct(eq,1)}; background:var(--accent)"></span></div>
+      <div class="bar" style="margin:4px 0 10px"><span style="width:${pct(eq,1)}; background:var(--sage)"></span></div>
       <p class="advice">${advice}</p>`;
   }, 40);
 }
@@ -1436,6 +1465,30 @@ function explainLoss(mine, theirs){
 }
 $('#coachOn').addEventListener('change', () => { if (G.street === 'done') coachEnd(); else if (G.toAct === 0) coachTurn(); else $('#coachBody').innerHTML = coachOn() ? '<p style="color:var(--muted)">The coach speaks up on your turn.</p>' : '<p style="color:var(--muted)">Coach is off.</p>'; });
 
+/* ---------- Chapter progress ---------- */
+const LESSONS = ['basics','walkthrough','actions','rankings','starting','odds'];
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem('hs-done') || '[]')); } catch (e) {}
+function renderProgress(){
+  const n = LESSONS.filter(l => doneSet.has(l)).length;
+  $('#progBar').style.width = (n / LESSONS.length * 100) + '%';
+  $('#progTxt').textContent = `${n} of ${LESSONS.length} chapters`;
+  document.querySelectorAll('.done-btn').forEach(b => {
+    const d = doneSet.has(b.dataset.lesson), quiz = b.dataset.next === 'quiz';
+    b.setAttribute('aria-pressed', d);
+    b.textContent = d ? (quiz ? 'Done ✓ · on to the quiz' : 'Done ✓ · next chapter') : (quiz ? 'Got it, take the quiz' : 'Got it, next chapter');
+  });
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('done', doneSet.has(a.getAttribute('href').slice(1))));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.done-btn'); if (!b) return;
+  doneSet.add(b.dataset.lesson);
+  try { localStorage.setItem('hs-done', JSON.stringify([...doneSet])); } catch (err) {}
+  renderProgress();
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(b.dataset.next)?.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+});
+
 /* ---------- Boot ---------- */
 function resumeTable(){
   if (G.street === 'done'){ render(); coachEnd(); return; }
@@ -1447,6 +1500,7 @@ function resumeTable(){
   startHand();
 }
 function start(data){
+  renderProgress();
   heroDeal();
   renderWalk();
   buildGrid(); showHand(0, 1);
